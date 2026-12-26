@@ -3795,21 +3795,24 @@ html[lang='kn'] .rtl-hero__title {
   }
 
   .rtl-hero__inner {
-    padding-top: clamp(2rem, 5vw, 3rem);
-    padding-bottom: 0.75rem;
+    padding-top: clamp(1.75rem, 4.5vw, 2.75rem);
+    padding-bottom: 0;
   }
 
   .rtl-hero__content {
     max-width: 620px;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
+  /* Trim the artwork's built-in 16.5% empty top sky so Big Ben sits closer to the CTAs
+     without clipping the spire or overlapping left-aligned buttons */
   .rtl-hero__art-layer {
     position: relative;
     inset: auto;
     width: 100%;
     overflow: clip;
-    margin-top: 0.25rem;
+    margin-top: -8.5%;
+    padding-top: 2%;
   }
 
   .rtl-hero__art-mover {
@@ -3853,7 +3856,13 @@ html[lang='kn'] .rtl-hero__title {
     font-size: 0.9rem;
   }
 
-  /* Trim empty left negative space (0..26%) so the car, bridge, and Big Ben fill 360px cleanly */
+  /* Trim empty left negative space (0..26%) and top sky (16.5%) so the car, bridge, and Big Ben
+     fill 360px tightly with balanced breathing room below the CTAs */
+  .rtl-hero__art-layer {
+    margin-top: -10.5%;
+    padding-top: 2.5%;
+  }
+
   .rtl-hero__art-box {
     width: 138%;
     margin-right: -2%;

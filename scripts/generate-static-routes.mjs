@@ -1,6 +1,6 @@
 /**
  * Post-build static route, legacy redirect, SEO, robots.txt & sitemap.xml generator
- * for GitHub Pages project-subdirectory hosting (`https://sreenivasamg.github.io/roads-and-memories/`).
+ * for GitHub Pages project-subdirectory hosting (`https://srirakshams.github.io/aksharayana/`).
  * Zero external dependencies; auto-discovers every published story under src/data/stories/.
  */
 
@@ -11,8 +11,8 @@ import { pathToFileURL } from 'node:url';
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const STORIES_DIR = path.join(ROOT, 'src', 'data', 'stories');
-const BASE_PATH = (process.env.VITE_BASE_PATH || '/roads-and-memories/').replace(/\/?$/, '/');
-const SITE_ORIGIN = (process.env.SITE_ORIGIN || `https://sreenivasamg.github.io${BASE_PATH}`).replace(/\/+$/, '');
+const BASE_PATH = (process.env.VITE_BASE_PATH || '/aksharayana/').replace(/\/?$/, '/');
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || `https://srirakshams.github.io${BASE_PATH}`).replace(/\/+$/, '');
 const PATH_SEGMENTS_TO_KEEP = BASE_PATH.split('/').filter(Boolean).length;
 
 function escapeHtml(str) {

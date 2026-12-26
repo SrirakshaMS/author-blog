@@ -6,7 +6,7 @@ import { books } from '../data/books.js';
 import { resolveStoryById } from '../utils/journal.js';
 import { localizeItem } from '../utils/i18n.js';
 
-const SITE_ORIGIN = 'https://sreenivasamg.github.io/roads-and-memories';
+const SITE_ORIGIN = 'https://srirakshams.github.io/aksharayana';
 
 function upsertMeta(selector, attrName, attrVal, content) {
   let el = document.head.querySelector(selector);
