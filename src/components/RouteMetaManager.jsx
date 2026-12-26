@@ -6,7 +6,7 @@ import { books } from '../data/books.js';
 import { resolveStoryById } from '../utils/journal.js';
 import { localizeItem } from '../utils/i18n.js';
 
-const SITE_ORIGIN = 'https://srirakshams.github.io/aksharayana';
+const SITE_ORIGIN = 'https://srirakshams.github.ioauthor-blog/';
 
 function upsertMeta(selector, attrName, attrVal, content) {
   let el = document.head.querySelector(selector);

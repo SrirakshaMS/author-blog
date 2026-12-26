@@ -2,7 +2,7 @@
 
 A bilingual Kannada and English literary website for Sreenivasa MG Panibhate, featuring travelogues, stories, books, photographs and author information.
 
-**Official project:** [Aksharayana](https://xxyyzz.github.io/aksharayana/)
+**Official project:** [Aksharayana](https://xxyyzz.github.ioauthor-blog//)
 
 ## 1. Run locally
 
@@ -24,7 +24,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by Vite, including its configured base path (normally `http://localhost:4173/aksharayana/`). The build output is generated in `dist/`.
+Open the URL printed by Vite, including its configured base path (normally `http://localhost:4173author-blog//`). The build output is generated in `dist/`.
 
 ## 2. Host on your own GitHub account
 
@@ -43,13 +43,13 @@ https://john123.github.io/my-blog/
 
 ### Step B — Set your deployment address
 
-The current project has deployment addresses configured for `srirakshams/aksharayana`. Update them before deploying under another name.
+The current project has deployment addresses configured for `srirakshamsauthor-blog/`. Update them before deploying under another name.
 
 Using the example `john123/my-blog`:
 
 | File | What to change |
 | --- | --- |
-| `vite.config.js` | Change the production base from `/aksharayana/` to `/my-blog/`. Keep the development base `/`. |
+| `vite.config.js` | Change the production base from `author-blog//` to `/my-blog/`. Keep the development base `/`. |
 | `scripts/generate-static-routes.mjs` | Change the default `BASE_PATH` to `/my-blog/` and the default site URL host to `https://john123.github.io`. |
 | `src/components/RouteMetaManager.jsx` | Set `SITE_ORIGIN` to `https://john123.github.io/my-blog` (no trailing slash). |
 | `index.html` | Replace the original GitHub Pages URL with `https://john123.github.io/my-blog/`, preserving the remaining path for images, pages and SEO metadata. |

@@ -6,7 +6,7 @@ export default defineConfig(({ command, mode }) => ({
   // Override via VITE_BASE_PATH if deploying under a custom domain or different subpath.
   base:
     process.env.VITE_BASE_PATH ||
-    (command === 'build' || mode === 'production' ? '/aksharayana/' : '/'),
+    (command === 'build' || mode === 'production' ? 'author-blog//' : '/'),
   plugins: [react()],
   server: {
     port: 5173,

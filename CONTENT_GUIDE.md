@@ -57,7 +57,7 @@ All site data lives in plain ES modules under `src/data/`. No CMS, database, or 
 
 ## 4. Build & GitHub Pages Deployment
 
-The production build targets `https://srirakshams.github.io/aksharayana/` via `base` in [`vite.config.js`](vite.config.js) (`/` in local `npm run dev`). Override with `VITE_BASE_PATH` if deploying to a custom domain or different subpath.
+The production build targets `https://srirakshams.github.ioauthor-blog//` via `base` in [`vite.config.js`](vite.config.js) (`/` in local `npm run dev`). Override with `VITE_BASE_PATH` if deploying to a custom domain or different subpath.
 
 ```powershell
 npm ci
