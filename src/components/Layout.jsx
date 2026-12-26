@@ -7,16 +7,41 @@ import { ClocktowerIcon, MenuIcon, OpenBookMark } from './EditorialIcons.jsx';
 
 const NAV_ITEMS = [
   { to: '/', key: 'home', end: true },
-  { to: '/road-to-london', key: 'roadToLondon' },
+  { to: '/about', key: 'author' },
   { to: '/stories', key: 'stories' },
-  { to: '/about', key: 'about' },
+  { to: '/stories?tab=books', key: 'books' },
+  { to: '/paper-publications', key: 'paperPublications' },
+  { to: '/interviews', key: 'interviews' },
+  { to: '/youtube-links', key: 'youtubeLinks' },
+  { to: '/audiobooks', key: 'audiobooks' },
 ];
 
 export function Layout({ children }) {
   const { theme, toggleTheme, lang, toggleLang, scrollToTop, ui } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const isDark = theme === 'dark';
+  const activeTab = new URLSearchParams(search).get('tab');
+
+  const isItemActive = (item, isActive) => {
+    if (item.key === 'stories') {
+      return pathname === '/stories' && activeTab !== 'books' && activeTab !== 'watch-listen';
+    }
+    if (item.key === 'books') return pathname === '/stories' && activeTab === 'books';
+    if (item.key === 'interviews') {
+      return (
+        pathname === '/interviews' ||
+        (pathname === '/stories' && activeTab === 'watch-listen' && hash === '#interviews')
+      );
+    }
+    if (item.key === 'audiobooks') {
+      return (
+        pathname === '/audiobooks' ||
+        (pathname === '/stories' && activeTab === 'watch-listen' && hash === '#audiobooks')
+      );
+    }
+    return isActive;
+  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -26,24 +51,12 @@ export function Layout({ children }) {
   const themeLabel = isDark ? ui.controls.themeToLight : ui.controls.themeToDark;
 
   const navLinkClass = (item, isActive) => {
-    const active =
-      isActive ||
-      (item.key === 'stories' &&
-        (pathname.startsWith('/books') ||
-          pathname.startsWith('/watch-listen') ||
-          pathname.startsWith('/interviews') ||
-          pathname.startsWith('/audiobooks')));
+    const active = isItemActive(item, isActive);
     return `nav-link ${active ? 'is-active' : ''}`;
   };
 
   const mobileLinkClass = (item, isActive) => {
-    const active =
-      isActive ||
-      (item.key === 'stories' &&
-        (pathname.startsWith('/books') ||
-          pathname.startsWith('/watch-listen') ||
-          pathname.startsWith('/interviews') ||
-          pathname.startsWith('/audiobooks')));
+    const active = isItemActive(item, isActive);
     return `nav-mobile-link ${active ? 'is-active' : ''}`;
   };
 

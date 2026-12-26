@@ -1,19 +1,17 @@
-// Migrated verbatim from roads-and-memories (Story-01).
-// Image paths resolve from public/ via VITE BASE_URL.
 export default {
-  "id": "Story-01",
+  "id": "Story-007",
   "title": "ನಾ ಕಂಡ ಕೈಲಾಸ - ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣ",
   "category": "ಆಧ್ಯಾತ್ಮಿಕ",
   "date": "2026-08-18",
-  "minutes": 12,
+  "minutes": 24,
   "image": "images/stories/kailas/Kailasa.jpeg",
   "excerpt": "ಕೈಲಾಸ-ಮಾನಸಸರೋವರ ಯಾತ್ರೆ: ಭಕ್ತಿ, ಸಾಹಸ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅನುಭವಗಳ ಅವಿಸ್ಮರಣೀಯ ಪಯಣ.",
   "body": [
     "**ಕಥಾಸಾರ:**",
     "ಕೈಲಾಸ-ಮಾನಸಸರೋವರ ಯಾತ್ರೆ ಕೇವಲ ಒಂದು ಪ್ರವಾಸವಲ್ಲ; ಅದು ಭಕ್ತಿ, ಸಾಹಸ, ಪ್ರಕೃತಿ ಸೌಂದರ್ಯ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅನುಭವಗಳ ಅದ್ಭುತ ಸಂಗಮ. ನೇಪಾಳ-ಟಿಬೆಟ್‌ನ ದುರ್ಗಮ ಪರ್ವತ-ಕಣಿವೆ ಪ್ರದೇಶಗಳಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಈ ಯಾತ್ರೆಯಲ್ಲಿ ಮಾನಸಸರೋವರದ ಪಾವಿತ್ರ್ಯ, ಕೈಲಾಸಪರ್ವತದ ದಿವ್ಯತೆ, ಅಷ್ಟಪಾದದ ಮಹತ್ವ ಹಾಗೂ ಮೂರು ದಿನಗಳ ಸವಾಲಿನ ಪರಿಕ್ರಮದ ಅನುಭವಗಳು ಪ್ರತಿ ಯಾತ್ರಿಕರ ಜೀವನದ ಅತ್ಯಮೂಲ್ಯ ಕ್ಷಣಗಳಾಗಿ ಉಳಿಯುತ್ತವೆ.",
     "ಈ ಪ್ರವಾಸ ಕಥನದಲ್ಲಿ ಯಾತ್ರೆಯ ಮಾರ್ಗ, ವೆಚ್ಚ, ಅಗತ್ಯ ಸಿದ್ಧತೆ, ಭೌಗೋಳಿಕ ಮತ್ತು ಪೌರಾಣಿಕ ಹಿನ್ನೆಲೆ, ಪರಿಕ್ರಮದ ಸವಾಲುಗಳು ಹಾಗೂ ಶಿವನ ಅನುಗ್ರಹದಿಂದ ನಮಗಾದ ಅನನ್ಯ ಅನುಭವಗಳನ್ನು ಓದುಗರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುವ ಪ್ರಯತ್ನ ಮಾಡಲಾಗಿದೆ.",
-    "**ಲೇಖಕ:**",
-    "- ಶ್ರೀನಿವಾಸ ಎಂ.ಜಿ. ಪಾಣಿಭಾತೆ",
+    "**ಲೇಖಕರು:**",
+    "- ಶ್ರೀನಿವಾಸ ಎಂ.ಜಿ. ಪಾಣಿಭಾತೆ (8971073468)",
     "---",
     "**ಸವಿಸ್ತಾರ:**",
     "ಹಿಂದೂಧರ್ಮದ ಪುರಾಣಗಳಲ್ಲಿ ಬ್ರಹ್ಮಲೋಕ, ವಿಷ್ಣುಲೋಕ ಮತ್ತು ಕೈಲಾಸ ಎಂಬ ಮೂರು ದಿವ್ಯಲೋಕಗಳಿಗೆ ವಿಶೇಷ ಮಹತ್ವವಿದೆ. ಬ್ರಹ್ಮಲೋಕವು ಸೃಷ್ಟಿಕರ್ತನಾದ ಬ್ರಹ್ಮದೇವನ ಲೋಕವೆಂದು, ವಿಷ್ಣುಲೋಕ ಅಥವಾ ವೈಕುಂಠವು ಜಗತ್ತಿನ ಪಾಲಕನಾದ ಮಹಾವಿಷ್ಣುವಿನ ದಿವ್ಯನಿವಾಸವೆಂದು ವರ್ಣಿಸಲಾಗಿದೆ. ಪುರಾಣಗಳಲ್ಲಿ ಬ್ರಹ್ಮಲೋಕ ಮತ್ತು ವೈಕುಂಠಕ್ಕೆ ಹಲವು ಮಹರ್ಷಿಗಳು ತಮ್ಮ ತಪೋಬಲದಿಂದ ಹೋಗಿ ಬರುತ್ತಿದ್ದರು ಎಂದು ಕೇಳಿದ್ದೇವೆ. ಹಾಗೆಯೇ ಪ್ರಹ್ಲಾದ, ಧ್ರುವ, ಅಜಾಮಿಳ ಹಾಗೂ ಇತರ ಮಹಾಭಕ್ತರು ವಿಷ್ಣುವಿನ ಕೃಪೆಯಿಂದ ಮೋಕ್ಷವನ್ನು ಪಡೆದು ವಿಷ್ಣುಲೋಕ(ವೈಕುಂಠ)ಕ್ಕೆ ಹೋದವರು ಎಂದೂ ಸಹ ಕೇಳಿದ್ದೇವೆ. ಈ ಲೋಕಗಳು ಮಾನವನ ಕಣ್ಣಿಗೆ ಕಾಣದ ದೈವಿಕಲೋಕಗಳಾಗಿದ್ದು, ಭಕ್ತಿ ಮತ್ತು ಪುಣ್ಯದ ಮೂಲಕ ಮಾತ್ರ ಅವುಗಳ ಅನುಭವ ಸಾಧ್ಯವೆಂದು ನಂಬಿಕೆ.",
@@ -120,14 +118,14 @@ export default {
   "comments": [],
   "en": {
     "title": "Kailash - My Spiritual Journey",
-    "category": "spiritual",
+    "category": "Spiritual",
     "excerpt": "A profound pilgrimage of devotion, adventure, natural beauty and spiritual experience.",
     "body": [
       "**Story Summary:**",
       "The Kailash–Manasarovar Yatra is not merely a journey; it is a remarkable confluence of devotion, adventure, natural beauty, and spiritual experiences. Beginning in the rugged mountainous and valley regions of Nepal and Tibet, the journey offers every pilgrim unforgettable moments through the sacredness of Manasarovar, the divine presence of Mount Kailash, the significance of Ashtapad, and the challenging three-day Kailash Parikrama.",
       "Through this travelogue, an attempt has been made to share with readers the journey’s route, expenses, essential preparations, geographical and mythological background, the challenges of the Parikrama, and the unique experiences we were blessed to have by the grace of Lord Shiva.",
       "**Author:**",
-      "- **Sreenivasa M.G. Panibhate**",
+      "- **Sreenivasa M.G. Panibhate** (8971073468)",
       "---",
       "**Kailash-Manasarovar Yatra**",
       "In the Puranas of Hinduism, three divine realms – Brahmaloka, Vishnuloka, and Kailash – hold a special significance. Brahmaloka is described as the abode of Lord Brahma, the Creator, while Vishnuloka, or Vaikuntha, is described as the divine abode of Lord Maha Vishnu, the Preserver of the universe. We have heard from the Puranas that several great sages, through the power of their penance, were able to visit Brahmaloka and Vaikuntha. We have also heard that great devotees such as Prahlada, Dhruva, Ajamila and others attained liberation through the grace of Lord Vishnu and reached Vishnuloka, or Vaikuntha. These realms are believed to be divine worlds invisible to human eyes, and their experience is possible only through devotion and their accumulated good karma (good merit).",

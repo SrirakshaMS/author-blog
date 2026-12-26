@@ -81,7 +81,11 @@ export function getInterviewThumbnail(interview) {
   if (typeof interview.image === 'string' && interview.image.trim().length > 0) {
     return resolvePublicAssetUrl(interview.image.trim());
   }
-  const id = extractYouTubeId(interview.url);
+  return getYouTubeThumbnail(interview.url);
+}
+
+export function getYouTubeThumbnail(rawUrl) {
+  const id = extractYouTubeId(rawUrl);
   return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
 }
 

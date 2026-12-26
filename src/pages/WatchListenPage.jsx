@@ -15,19 +15,20 @@ import { ExternalIcon } from '../components/EditorialIcons.jsx';
  * Pure 2D Interviews & Audiobooks content shared by `/stories?tab=watch-listen`.
  * Displays a calm literary "ಶೀಘ್ರದಲ್ಲೇ / Coming Soon" notice when both catalogues are empty.
  */
-export function WatchListenContent() {
+export function WatchListenContent({ initialTab = 'all' }) {
   const { lang, ui } = useApp();
   const { hash } = useLocation();
   const [tab, setTab] = useState(() => {
     if (hash === '#interviews') return 'interviews';
     if (hash === '#audiobooks') return 'audiobooks';
-    return 'all';
+    return initialTab;
   });
 
   useEffect(() => {
     if (hash === '#interviews') setTab('interviews');
     else if (hash === '#audiobooks') setTab('audiobooks');
-  }, [hash]);
+    else setTab(initialTab);
+  }, [hash, initialTab]);
 
   const audioGroups = useMemo(() => groupAudiobooksByBook(audiobooks, lang), [lang]);
   const bothEmpty = interviews.length === 0 && audiobooks.length === 0;
@@ -181,10 +182,12 @@ export function WatchListenContent() {
                             {chapter.duration}
                           </span>
                         )}
-                        {audioSrc && (
+                        {audioSrc ? (
                           <audio controls preload="metadata" src={audioSrc}>
                             Your browser does not support audio playback.
                           </audio>
+                        ) : (
+                          <span className="story-row__meta">{ui.audiobooks.audioUnavailable}</span>
                         )}
                       </div>
                     );
@@ -199,19 +202,25 @@ export function WatchListenContent() {
   );
 }
 
-export function WatchListenPage() {
+export function WatchListenPage({ initialTab = 'all' }) {
   const { ui } = useApp();
+  const headerMeta =
+    initialTab === 'interviews'
+      ? ui.interviews
+      : initialTab === 'audiobooks'
+        ? ui.audiobooks
+        : ui.watchListen;
 
   return (
     <section className="section--compact">
       <div className="container">
         <div className="section-header reveal-hero">
-          <span className="en-eyebrow en-eyebrow--accent">{ui.watchListen.eyebrow}</span>
-          <h1 className="section-title">{ui.watchListen.title}</h1>
-          <p className="section-subtitle">{ui.watchListen.subtitle}</p>
+          <span className="en-eyebrow en-eyebrow--accent">{headerMeta.eyebrow}</span>
+          <h1 className="section-title">{headerMeta.title}</h1>
+          <p className="section-subtitle">{headerMeta.subtitle}</p>
         </div>
 
-        <WatchListenContent />
+        <WatchListenContent initialTab={initialTab} />
         <EditorialDivider />
       </div>
     </section>

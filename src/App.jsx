@@ -29,6 +29,17 @@ const ContactPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage.jsx').then((mod) => ({ default: mod.NotFoundPage }))
 );
+const WatchListenPage = lazy(() =>
+  import('./pages/WatchListenPage.jsx').then((mod) => ({ default: mod.WatchListenPage }))
+);
+const PaperPublicationsPage = lazy(() =>
+  import('./pages/PaperPublicationsPage.jsx').then((mod) => ({
+    default: mod.PaperPublicationsPage,
+  }))
+);
+const YoutubeLinksPage = lazy(() =>
+  import('./pages/YoutubeLinksPage.jsx').then((mod) => ({ default: mod.YoutubeLinksPage }))
+);
 
 function RouteLoadingFallback() {
   const { ui } = useApp();
@@ -50,10 +61,10 @@ function LegacyDetailRedirect() {
 
   if (type === 'story') {
     const idMap = {
-      'story-01': 'Story-01',
-      'story-02': 'Story-02',
-      'story-03': 'Story-03',
-      'rain-memories': 'Story-01',
+      'story-01': 'Story-007',
+      'story-02': 'Story-001',
+      'story-03': 'Story-002',
+      'rain-memories': 'Story-007',
     };
     const resolved = idMap[rawId.toLowerCase()] || rawId;
     return <Navigate to={resolved ? `/stories/${resolved}` : '/stories'} replace />;
@@ -65,10 +76,10 @@ function LegacyDetailRedirect() {
     return <Navigate to={`/books/${rawId}`} replace />;
   }
   if (type === 'interview') {
-    return <Navigate to="/stories?tab=watch-listen#interviews" replace />;
+    return <Navigate to="/interviews" replace />;
   }
   if (type === 'audio' || type === 'audiobook') {
-    return <Navigate to="/stories?tab=watch-listen#audiobooks" replace />;
+    return <Navigate to="/audiobooks" replace />;
   }
   return <Navigate to="/stories" replace />;
 }
@@ -87,17 +98,24 @@ function AppRoutes() {
               <Route path="/road-to-london" element={<RoadToLondonPage />} />
               <Route path="/stories" element={<StoriesPage />} />
               <Route path="/stories.html" element={<Navigate to="/stories" replace />} />
-              <Route path="/stories/rain-memories" element={<Navigate to="/stories/Story-01" replace />} />
+              <Route path="/stories/rain-memories" element={<Navigate to="/stories/Story-007" replace />} />
+              <Route path="/stories/Story-01" element={<Navigate to="/stories/Story-007" replace />} />
+              <Route path="/stories/Story-02" element={<Navigate to="/stories/Story-001" replace />} />
+              <Route path="/stories/Story-03" element={<Navigate to="/stories/Story-002" replace />} />
               <Route path="/stories/:id" element={<StoryDetailPage />} />
               <Route path="/detail.html" element={<LegacyDetailRedirect />} />
               <Route path="/books" element={<Navigate to="/stories?tab=books" replace />} />
               <Route path="/library.html" element={<Navigate to="/stories?tab=books" replace />} />
               <Route path="/books/:id" element={<BookDetailPage />} />
               <Route path="/watch-listen" element={<Navigate to="/stories?tab=watch-listen" replace />} />
-              <Route path="/interviews" element={<Navigate to="/stories?tab=watch-listen#interviews" replace />} />
-              <Route path="/interviews.html" element={<Navigate to="/stories?tab=watch-listen#interviews" replace />} />
-              <Route path="/audiobooks" element={<Navigate to="/stories?tab=watch-listen#audiobooks" replace />} />
-              <Route path="/audiobooks.html" element={<Navigate to="/stories?tab=watch-listen#audiobooks" replace />} />
+              <Route path="/interviews" element={<WatchListenPage initialTab="interviews" />} />
+              <Route path="/interviews.html" element={<Navigate to="/interviews" replace />} />
+              <Route path="/audiobooks" element={<WatchListenPage initialTab="audiobooks" />} />
+              <Route path="/audiobooks.html" element={<Navigate to="/audiobooks" replace />} />
+              <Route path="/paper-publications" element={<PaperPublicationsPage />} />
+              <Route path="/paper-publications.html" element={<Navigate to="/paper-publications" replace />} />
+              <Route path="/youtube-links" element={<YoutubeLinksPage />} />
+              <Route path="/youtube-links.html" element={<Navigate to="/youtube-links" replace />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/about.html" element={<Navigate to="/about" replace />} />
               <Route path="/author" element={<Navigate to="/about" replace />} />

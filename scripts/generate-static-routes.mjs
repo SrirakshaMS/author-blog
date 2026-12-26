@@ -122,7 +122,7 @@ function detailRedirectHtml() {
         var rawId = (params.get('id') || '').trim();
         var dest = base + 'stories/';
         if (type === 'story') {
-          var map = { 'story-01': 'Story-01', 'story-02': 'Story-02', 'story-03': 'Story-03', 'rain-memories': 'Story-01' };
+          var map = { 'story-01': 'Story-007', 'story-02': 'Story-001', 'story-03': 'Story-002', 'rain-memories': 'Story-007' };
           var resolved = map[rawId.toLowerCase()] || rawId;
           dest = resolved ? base + 'stories/' + encodeURIComponent(resolved) + '/' : base + 'stories/';
         } else if (type === 'book') {
@@ -252,6 +252,42 @@ async function main() {
       sitemap: false,
     },
     {
+      dir: 'interviews',
+      title: 'ಸಂದರ್ಶನಗಳು — Interviews | ಅಕ್ಷರಯಾನ',
+      description: 'Recorded conversations and interviews from Aksharayana.',
+      canonical: `${SITE_ORIGIN}/interviews`,
+      ogType: 'website',
+      image: coverUrl,
+      lastmod: '2026-09-19',
+    },
+    {
+      dir: 'audiobooks',
+      title: 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಅಕ್ಷರಯಾನ',
+      description: 'Audiobook chapters organized by book.',
+      canonical: `${SITE_ORIGIN}/audiobooks`,
+      ogType: 'website',
+      image: coverUrl,
+      lastmod: '2026-08-18',
+    },
+    {
+      dir: 'paper-publications',
+      title: 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಅಕ್ಷರಯಾನ',
+      description: 'Writing published in newspapers and magazines.',
+      canonical: `${SITE_ORIGIN}/paper-publications`,
+      ogType: 'website',
+      image: coverUrl,
+      lastmod: '2026-09-12',
+    },
+    {
+      dir: 'youtube-links',
+      title: 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಅಕ್ಷರಯಾನ',
+      description: 'Selected YouTube videos by Sreenivasa Gangadhara.',
+      canonical: `${SITE_ORIGIN}/youtube-links`,
+      ogType: 'website',
+      image: coverUrl,
+      lastmod: '2026-06-27',
+    },
+    {
       dir: 'about',
       title: 'ಪರಿಚಯ — About | ಅಕ್ಷರಯಾನ',
       description: 'About Sreenivasa MG Panibhate and PANIBHATE Publications.',
@@ -310,13 +346,18 @@ async function main() {
   }
 
   // Legacy alias redirect for old story slug (trailing slash avoids static-server .html loops)
-  await writeRoutePage('stories/rain-memories', redirectHtml('stories/Story-01/', 'Redirecting — Aksharayana'));
+  await writeRoutePage('stories/rain-memories', redirectHtml('stories/Story-007/', 'Redirecting — Aksharayana'));
+  await writeRoutePage('stories/Story-01', redirectHtml('stories/Story-007/', 'Redirecting — Aksharayana'));
+  await writeRoutePage('stories/Story-02', redirectHtml('stories/Story-001/', 'Redirecting — Aksharayana'));
+  await writeRoutePage('stories/Story-03', redirectHtml('stories/Story-002/', 'Redirecting — Aksharayana'));
 
   // Legacy static HTML redirect files (trailing slashes ensure directory index.html resolves cleanly without loops)
   await fs.writeFile(path.join(DIST, 'stories.html'), redirectHtml('stories/'), 'utf8');
   await fs.writeFile(path.join(DIST, 'library.html'), redirectHtml('stories/?tab=books'), 'utf8');
-  await fs.writeFile(path.join(DIST, 'interviews.html'), redirectHtml('stories/?tab=watch-listen#interviews'), 'utf8');
-  await fs.writeFile(path.join(DIST, 'audiobooks.html'), redirectHtml('stories/?tab=watch-listen#audiobooks'), 'utf8');
+  await fs.writeFile(path.join(DIST, 'interviews.html'), redirectHtml('interviews/'), 'utf8');
+  await fs.writeFile(path.join(DIST, 'audiobooks.html'), redirectHtml('audiobooks/'), 'utf8');
+  await fs.writeFile(path.join(DIST, 'paper-publications.html'), redirectHtml('paper-publications/'), 'utf8');
+  await fs.writeFile(path.join(DIST, 'youtube-links.html'), redirectHtml('youtube-links/'), 'utf8');
   await fs.writeFile(path.join(DIST, 'about.html'), redirectHtml('about/'), 'utf8');
   await fs.writeFile(path.join(DIST, 'contact.html'), redirectHtml('contact/'), 'utf8');
   await fs.writeFile(path.join(DIST, 'detail.html'), detailRedirectHtml(), 'utf8');
@@ -346,7 +387,7 @@ ${sitemapUrls
   // Ensure Jekyll doesn't ignore anything on GitHub Pages
   await fs.writeFile(path.join(DIST, '.nojekyll'), '', 'utf8');
 
-  console.log(`Generated ${routes.length} static route pages, 7 legacy redirects, 404.html, robots.txt, and sitemap.xml (${sitemapUrls.length} URLs).`);
+  console.log(`Generated ${routes.length} static route pages, legacy redirects, 404.html, robots.txt, and sitemap.xml (${sitemapUrls.length} URLs).`);
 }
 
 main().catch((err) => {

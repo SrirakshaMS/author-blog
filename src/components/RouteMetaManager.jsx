@@ -78,6 +78,18 @@ export function RouteMetaManager() {
     } else if (cleanPath === '/about') {
       title = 'ಪರಿಚಯ — About | ಅಕ್ಷರಯಾನ';
       desc = 'About Sreenivasa MG Panibhate and PANIBHATE Publications.';
+    } else if (cleanPath === '/interviews') {
+      title = 'ಸಂದರ್ಶನಗಳು — Interviews | ಅಕ್ಷರಯಾನ';
+      desc = 'Recorded conversations and interviews from Aksharayana.';
+    } else if (cleanPath === '/audiobooks') {
+      title = 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಅಕ್ಷರಯಾನ';
+      desc = 'Audiobook chapters organized by book.';
+    } else if (cleanPath === '/paper-publications') {
+      title = 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಅಕ್ಷರಯಾನ';
+      desc = 'Writing published in newspapers and magazines.';
+    } else if (cleanPath === '/youtube-links') {
+      title = 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಅಕ್ಷರಯಾನ';
+      desc = 'Selected YouTube videos by Sreenivasa Gangadhara.';
     } else if (cleanPath === '/contact') {
       title = 'ಸಂಪರ್ಕ — Contact | ಅಕ್ಷರಯಾನ';
       desc = 'Publishing and reader correspondence for Aksharayana.';
